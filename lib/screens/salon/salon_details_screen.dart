@@ -1,0 +1,296 @@
+import 'package:flutter/material.dart';
+
+import '../../consts/app_colors.dart';
+import '../booking/booking_screen.dart';
+
+class SalonDetailsScreen extends StatelessWidget {
+  final Map<String, dynamic> salon;
+
+  const SalonDetailsScreen({super.key, required this.salon});
+
+  Widget sectionTitle(String title) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12, top: 24),
+      child: Text(
+        title,
+        style: const TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+          color: AppColors.textPrimary,
+        ),
+      ),
+    );
+  }
+
+  Widget infoRow(IconData icon, String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 13),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: AppColors.primary, size: 21),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = [
+      {'name': 'Šišanje', 'price': '800 RSD'},
+      {'name': 'Feniranје', 'price': '600 RSD'},
+      {'name': 'Farbanje', 'price': '2500 RSD'},
+      {'name': 'Pramenovi', 'price': '4000 RSD'},
+      {'name': 'Frizura', 'price': '1500 RSD'},
+    ];
+
+    final reviews = [
+      {
+        'name': 'Marija',
+        'rating': 5,
+        'comment': 'Odlična usluga i veoma ljubazno osoblje!',
+      },
+      {
+        'name': 'Jovana',
+        'rating': 4,
+        'comment': 'Veoma sam zadovoljna frizurom.',
+      },
+    ];
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: const Text('Detalji salona'),
+        backgroundColor: AppColors.background,
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.network(
+              salon['imageUrl'],
+              width: double.infinity,
+              height: 230,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  height: 230,
+                  color: AppColors.secondary,
+                  child: const Center(
+                    child: Icon(
+                      Icons.content_cut,
+                      size: 60,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    salon['name'],
+                    style: const TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+
+                  const SizedBox(height: 10),
+
+                  Row(
+                    children: [
+                      const Icon(Icons.star, color: Color(0xFFE3AD50)),
+                      const SizedBox(width: 5),
+                      Text(
+                        '${salon['rating']}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        '(${salon['reviewCount']} ocena)',
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
+                    ],
+                  ),
+
+                  sectionTitle('O salonu'),
+
+                  const Text(
+                    'Dobrodošli u naš frizerski salon! '
+                    'Naš tim pruža profesionalne usluge '
+                    'nege i stilizovanja kose, uz poseban '
+                    'pristup svakom klijentu.',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      height: 1.6,
+                    ),
+                  ),
+
+                  sectionTitle('Informacije'),
+
+                  infoRow(
+                    Icons.location_on_outlined,
+                    'Lokacija',
+                    salon['location'],
+                  ),
+
+                  infoRow(
+                    Icons.access_time,
+                    'Radno vreme',
+                    'Ponedeljak – Petak: 09:00 – 20:00\n'
+                        'Subota: 09:00 – 15:00\n'
+                        'Nedelja: Ne radimo',
+                  ),
+
+                  infoRow(Icons.phone_outlined, 'Telefon', '+381 60 123 4567'),
+
+                  sectionTitle('Usluge i cenovnik'),
+
+                  ...services.map((service) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            service['name']!,
+                            style: const TextStyle(
+                              color: AppColors.textPrimary,
+                              fontSize: 15,
+                            ),
+                          ),
+                          Text(
+                            service['price']!,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+
+                  const SizedBox(height: 20),
+
+                  SizedBox(
+                    width: double.infinity,
+                    height: 52,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => BookingScreen(
+                              salonId:
+                                  salon['_id']?.toString() ??
+                                  salon['id']?.toString() ??
+                                  '',
+                              salonName:
+                                  salon['name']?.toString() ??
+                                  'Frizerski salon',
+                            ),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: const Text(
+                        'Zakažite termin',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  sectionTitle('Recenzije korisnika'),
+
+                  ...reviews.map((review) {
+                    return Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            review['name'] as String,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 6),
+                          Row(
+                            children: List.generate(
+                              review['rating'] as int,
+                              (index) => const Icon(
+                                Icons.star,
+                                color: Color(0xFFE3AD50),
+                                size: 17,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            review['comment'] as String,
+                            style: const TextStyle(
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
+
+                  const SizedBox(height: 20),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
