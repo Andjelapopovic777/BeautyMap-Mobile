@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../consts/app_colors.dart';
 import '../widgets/salon_card.dart';
 import 'salon/salon_details_screen.dart';
+import 'auth/login_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -95,7 +96,14 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const LoginScreen(),
+                              ),
+                            );
+                          },
                           icon: const Icon(
                             Icons.account_circle_outlined,
                             size: 30,
@@ -236,18 +244,36 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: const [
-                  Icon(Icons.home_rounded, color: AppColors.primary, size: 25),
-                  Icon(Icons.search, color: AppColors.textSecondary, size: 25),
-                  Icon(
+                children: [
+                  const Icon(
+                    Icons.home_rounded,
+                    color: AppColors.primary,
+                    size: 25,
+                  ),
+                  const Icon(
+                    Icons.search,
+                    color: AppColors.textSecondary,
+                    size: 25,
+                  ),
+                  const Icon(
                     Icons.favorite_border,
                     color: AppColors.textSecondary,
                     size: 25,
                   ),
-                  Icon(
-                    Icons.person_outline,
-                    color: AppColors.textSecondary,
-                    size: 25,
+                  IconButton(
+                    icon: const Icon(
+                      Icons.person_outline,
+                      color: AppColors.textSecondary,
+                      size: 25,
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const LoginScreen(),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
