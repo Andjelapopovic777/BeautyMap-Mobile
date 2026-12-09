@@ -5,6 +5,11 @@ import '../widgets/salon_card.dart';
 import 'salon/salon_details_screen.dart';
 import 'auth/login_screen.dart';
 
+import 'package:provider/provider.dart';
+
+import '../models/user_role.dart';
+import '../providers/auth_provider.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -111,6 +116,57 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                       ],
+                    ),
+
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.admin_panel_settings_outlined,
+                            color: AppColors.primary,
+                            size: 21,
+                          ),
+                          const SizedBox(width: 8),
+                          const Text(
+                            'Demo režim:',
+                            style: TextStyle(
+                              color: AppColors.textSecondary,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          const Spacer(),
+                          DropdownButton<UserRole>(
+                            value: context.watch<AuthProvider>().currentRole,
+                            underline: const SizedBox(),
+                            isDense: true,
+                            borderRadius: BorderRadius.circular(12),
+                            items: UserRole.values.map((role) {
+                              return DropdownMenuItem<UserRole>(
+                                value: role,
+                                child: Text(
+                                  role.displayName,
+                                  style: const TextStyle(fontSize: 13),
+                                ),
+                              );
+                            }).toList(),
+                            onChanged: (role) {
+                              if (role != null) {
+                                context.read<AuthProvider>().changeRole(role);
+                              }
+                            },
+                          ),
+                        ],
+                      ),
                     ),
 
                     const SizedBox(height: 22),

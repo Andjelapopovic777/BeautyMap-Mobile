@@ -3,10 +3,37 @@ import 'package:flutter/material.dart';
 import '../../consts/app_colors.dart';
 import '../booking/booking_screen.dart';
 
-class SalonDetailsScreen extends StatelessWidget {
+import 'package:provider/provider.dart';
+
+import '../../providers/auth_provider.dart';
+
+class SalonDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> salon;
 
   const SalonDetailsScreen({super.key, required this.salon});
+
+  @override
+  State<SalonDetailsScreen> createState() => _SalonDetailsScreenState();
+}
+
+class _SalonDetailsScreenState extends State<SalonDetailsScreen> {
+  Map<String, dynamic> get salon => widget.salon;
+
+  final List<Map<String, dynamic>> reviews = [
+    {
+      'name': 'Marija',
+      'rating': 5,
+      'comment': 'Odlična usluga i veoma ljubazno osoblje!',
+    },
+    {
+      'name': 'Jovana',
+      'rating': 4,
+      'comment': 'Veoma sam zadovoljna frizurom.',
+    },
+  ];
+  final TextEditingController reviewController = TextEditingController();
+
+  int selectedRating = 5;
 
   Widget sectionTitle(String title) {
     return Padding(
@@ -58,6 +85,38 @@ class SalonDetailsScreen extends StatelessWidget {
   }
 
   @override
+  void dispose() {
+    reviewController.dispose();
+    super.dispose();
+  }
+
+  void _addReview() {
+    final comment = reviewController.text.trim();
+
+    if (comment.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Molimo unesite komentar.')));
+      return;
+    }
+
+    setState(() {
+      reviews.insert(0, {
+        'name': 'Demo korisnik',
+        'rating': selectedRating,
+        'comment': comment,
+      });
+
+      reviewController.clear();
+      selectedRating = 5;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Vaša recenzija je uspešno dodata!')),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     final services = [
       {'name': 'Šišanje', 'price': '800 RSD'},
@@ -67,18 +126,9 @@ class SalonDetailsScreen extends StatelessWidget {
       {'name': 'Frizura', 'price': '1500 RSD'},
     ];
 
-    final reviews = [
-      {
-        'name': 'Marija',
-        'rating': 5,
-        'comment': 'Odlična usluga i veoma ljubazno osoblje!',
-      },
-      {
-        'name': 'Jovana',
-        'rating': 4,
-        'comment': 'Veoma sam zadovoljna frizurom.',
-      },
-    ];
+    final authProvider = context.watch<AuthProvider>();
+    final isRegisteredUser = authProvider.isRegisteredUser;
+    final isAdmin = authProvider.isAdmin;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -283,6 +333,85 @@ class SalonDetailsScreen extends StatelessWidget {
                       ),
                     );
                   }),
+
+                  if (isRegisteredUser) ...[
+                    const SizedBox(height: 12),
+
+                    const Text(
+                      'Ostavite svoju recenziju',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    const Text('Vaša ocena:'),
+
+                    Row(
+                      children: List.generate(
+                        5,
+                        (index) => IconButton(
+                          onPressed: () {
+                            setState(() {
+                              selectedRating = index + 1;
+                            });
+                          },
+                          icon: Icon(
+                            index < selectedRating
+                                ? Icons.star
+                                : Icons.star_border,
+                            color: const Color(0xFFE3AD50),
+                            size: 30,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    TextField(
+                      controller: reviewController,
+                      maxLines: 4,
+                      decoration: InputDecoration(
+                        hintText: 'Napišite svoje iskustvo sa salonom...',
+                        filled: true,
+                        fillColor: Colors.white,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: BorderSide(color: AppColors.border),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          borderSide: BorderSide(color: AppColors.border),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton(
+                        onPressed: _addReview,
+                        child: const Text('Objavi recenziju'),
+                      ),
+                    ),
+                  ] else if (isAdmin) ...[
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Administratori ne ostavljaju korisničke recenzije.',
+                      style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                  ] else ...[
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Prijavite se kao registrovani korisnik da biste ostavili recenziju.',
+                      style: TextStyle(color: AppColors.textSecondary),
+                    ),
+                  ],
 
                   const SizedBox(height: 20),
                 ],

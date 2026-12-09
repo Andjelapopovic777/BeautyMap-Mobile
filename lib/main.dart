@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'consts/theme_data.dart';
+import 'providers/auth_provider.dart';
 import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const BeautyMapApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (context) => AuthProvider(),
+      child: const BeautyMapApp(),
+    ),
+  );
 }
 
 class BeautyMapApp extends StatelessWidget {
