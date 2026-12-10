@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import '../models/user_role.dart';
 import '../providers/auth_provider.dart';
+import 'profile/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -102,10 +103,16 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         IconButton(
                           onPressed: () {
+                            final isRegistered = context
+                                .read<AuthProvider>()
+                                .isRegisteredUser;
+
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const LoginScreen(),
+                                builder: (context) => isRegistered
+                                    ? const ProfileScreen()
+                                    : const LoginScreen(),
                               ),
                             );
                           },
@@ -323,10 +330,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       size: 25,
                     ),
                     onPressed: () {
+                      final isRegistered = context
+                          .read<AuthProvider>()
+                          .isRegisteredUser;
+
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => const LoginScreen(),
+                          builder: (context) => isRegistered
+                              ? const ProfileScreen()
+                              : const LoginScreen(),
                         ),
                       );
                     },
