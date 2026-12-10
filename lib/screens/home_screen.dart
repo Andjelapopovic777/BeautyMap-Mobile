@@ -11,6 +11,8 @@ import '../models/user_role.dart';
 import '../providers/auth_provider.dart';
 import 'profile/profile_screen.dart';
 
+import 'admin/admin_panel_screen.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -103,18 +105,31 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         IconButton(
                           onPressed: () {
-                            final isRegistered = context
-                                .read<AuthProvider>()
-                                .isRegisteredUser;
+                            final authProvider = context.read<AuthProvider>();
 
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => isRegistered
-                                    ? const ProfileScreen()
-                                    : const LoginScreen(),
-                              ),
-                            );
+                            if (authProvider.isAdmin) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      const AdminPanelScreen(),
+                                ),
+                              );
+                            } else if (authProvider.isRegisteredUser) {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const ProfileScreen(),
+                                ),
+                              );
+                            } else {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => const LoginScreen(),
+                                ),
+                              );
+                            }
                           },
                           icon: const Icon(
                             Icons.account_circle_outlined,
@@ -175,6 +190,33 @@ class _HomeScreenState extends State<HomeScreen> {
                         ],
                       ),
                     ),
+
+                    if (context.watch<AuthProvider>().isAdmin) ...[
+                      const SizedBox(height: 15),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const AdminPanelScreen(),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.admin_panel_settings),
+                          label: const Text('Otvori Admin panel'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
 
                     const SizedBox(height: 22),
 
@@ -330,18 +372,30 @@ class _HomeScreenState extends State<HomeScreen> {
                       size: 25,
                     ),
                     onPressed: () {
-                      final isRegistered = context
-                          .read<AuthProvider>()
-                          .isRegisteredUser;
+                      final authProvider = context.read<AuthProvider>();
 
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => isRegistered
-                              ? const ProfileScreen()
-                              : const LoginScreen(),
-                        ),
-                      );
+                      if (authProvider.isAdmin) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const AdminPanelScreen(),
+                          ),
+                        );
+                      } else if (authProvider.isRegisteredUser) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ProfileScreen(),
+                          ),
+                        );
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginScreen(),
+                          ),
+                        );
+                      }
                     },
                   ),
                 ],

@@ -3,12 +3,16 @@ import 'package:provider/provider.dart';
 
 import 'consts/theme_data.dart';
 import 'providers/auth_provider.dart';
+import 'providers/admin_provider.dart';
 import 'screens/home_screen.dart';
 
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (context) => AuthProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => AuthProvider()),
+        ChangeNotifierProvider(create: (context) => AdminProvider()),
+      ],
       child: const BeautyMapApp(),
     ),
   );
