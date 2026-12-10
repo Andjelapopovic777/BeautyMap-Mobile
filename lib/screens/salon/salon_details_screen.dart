@@ -6,6 +6,8 @@ import '../booking/booking_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/auth_provider.dart';
+import '../auth/login_screen.dart';
+import '../auth/register_screen.dart';
 
 class SalonDetailsScreen extends StatefulWidget {
   final Map<String, dynamic> salon;
@@ -260,6 +262,63 @@ class _SalonDetailsScreenState extends State<SalonDetailsScreen> {
                     height: 52,
                     child: ElevatedButton(
                       onPressed: () {
+                        if (!authProvider.canBookAppointments) {
+                          showDialog(
+                            context: context,
+                            builder: (dialogContext) => AlertDialog(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              title: const Text(
+                                'Prijava je potrebna',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              content: const Text(
+                                'Da biste zakazali termin u salonu, potrebno je '
+                                'da se registrujete ili prijavite na svoj nalog.',
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(dialogContext);
+                                  },
+                                  child: const Text('Otkaži'),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    Navigator.pop(dialogContext);
+
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const LoginScreen(),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Prijavi se'),
+                                ),
+                                ElevatedButton(
+                                  onPressed: () {
+                                    Navigator.pop(dialogContext);
+
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const RegisterScreen(),
+                                      ),
+                                    );
+                                  },
+                                  child: const Text('Registruj se'),
+                                ),
+                              ],
+                            ),
+                          );
+
+                          return;
+                        }
+
                         Navigator.push(
                           context,
                           MaterialPageRoute(
@@ -275,6 +334,7 @@ class _SalonDetailsScreenState extends State<SalonDetailsScreen> {
                           ),
                         );
                       },
+
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
