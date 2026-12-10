@@ -6,6 +6,8 @@ class AdminProvider extends ChangeNotifier {
     {
       'id': 'salon_1',
       'name': 'Salon Bella',
+      'ownerName': 'Marijana Ninkovic',
+      'phone': '060 123 4567',
       'location': 'Novi Sad, Centar',
       'rating': 4.9,
       'reviewCount': 120,
@@ -15,6 +17,8 @@ class AdminProvider extends ChangeNotifier {
     {
       'id': 'salon_2',
       'name': 'Studio Hair',
+      'ownerName': 'Marko Petrovic',
+      'phone': '060 458 4967',
       'location': 'Novi Sad, Liman',
       'rating': 4.8,
       'reviewCount': 85,
@@ -24,6 +28,8 @@ class AdminProvider extends ChangeNotifier {
     {
       'id': 'salon_3',
       'name': 'Hair Studio',
+      'ownerName': 'Nina Milic',
+      'phone': '062 798 5567',
       'location': 'Novi Sad, Grbavica',
       'rating': 4.7,
       'reviewCount': 64,
@@ -33,6 +39,8 @@ class AdminProvider extends ChangeNotifier {
     {
       'id': 'salon_4',
       'name': 'Beauty Hair',
+      'ownerName': 'Jelena Maric',
+      'phone': '060 736 2254',
       'location': 'Novi Sad, Novo naselje',
       'rating': 4.9,
       'reviewCount': 98,
@@ -44,12 +52,14 @@ class AdminProvider extends ChangeNotifier {
   List<Map<String, dynamic>> get salons => _salons;
 
   // DEMO ZAHTEVI ZA DODAVANJE SALONA
+
   final List<Map<String, dynamic>> _salonRequests = [
     {
       'id': 'request_1',
       'salonName': 'Beauty Studio Ana',
       'ownerName': 'Ana Petrović',
       'location': 'Novi Sad, Detelinara',
+      'phone': '060 123 4567',
       'status': 'pending',
     },
     {
@@ -57,6 +67,23 @@ class AdminProvider extends ChangeNotifier {
       'salonName': 'Hair Beauty',
       'ownerName': 'Milica Jovanović',
       'location': 'Novi Sad, Grbavica',
+      'phone': '064 987 6543',
+      'status': 'pending',
+    },
+    {
+      'id': 'request_3',
+      'salonName': 'Hair forever',
+      'ownerName': 'Ana Jovanović',
+      'location': 'Novi Sad, Podbara',
+      'phone': '064 121 6543',
+      'status': 'pending',
+    },
+    {
+      'id': 'request_4',
+      'salonName': 'Beauty',
+      'ownerName': 'Milica Jovanov',
+      'location': 'Novi Sad, Grbavica',
+      'phone': '064 987 6548',
       'status': 'pending',
     },
   ];
@@ -106,7 +133,9 @@ class AdminProvider extends ChangeNotifier {
     _salons.add({
       'id': 'salon_${DateTime.now().millisecondsSinceEpoch}',
       'name': request['salonName'],
+      'ownerName': request['ownerName'],
       'location': request['location'],
+      'phone': request['phone'],
       'rating': 0.0,
       'reviewCount': 0,
       'imageUrl':
